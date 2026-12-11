@@ -18,26 +18,67 @@
         </nav>
     </header>
 
-    <main id="home">
-        <section class="hero">
-            <span class="tag">YOUR KNOWLEDGE. YOUR GAME.</span>
-            <h1>Forge Your <span>Knowledge.</span></h1>
-            <p>Create quizzes, challenge yourself, and share your knowledge with the world.</p>
 
-            <div class="hero-buttons">
-                <a href="#create" class="primary-btn">Create a Quiz →</a>
-                <a href="#explore" class="secondary-btn">Explore Quizzes</a>
+<main id="home">
+    <section class="hero">
+        <span class="tag">YOUR KNOWLEDGE. YOUR GAME.</span>
+        <h1>Forge Your <span>Knowledge.</span></h1>
+        <p>Create quizzes, challenge yourself, and share your knowledge with the world.</p>
+
+        <div class="hero-buttons">
+            <a href="#create" class="primary-btn">Create a Quiz →</a>
+            <a href="#explore" class="secondary-btn">Explore Quizzes</a>
+        </div>
+    </section>
+
+    <section id="create" class="bottom-section">
+        <h2>Create Your Own Quiz</h2>
+        <p>Build a quiz and challenge your friends.</p>
+
+        <button onclick="openCreateModal()" class="primary-btn">
+            + Create Quiz
+        </button>
+    </section>
+
+    <section class="features" id="explore">
+        <div id="quiz-list" style="display: contents;"></div>
+    </section>
+</main>
+
+<!-- CREATE QUIZ MODAL -->
+<div id="create-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+        <div class="modal-header">
+            <div>
+                <span class="tag">QUIZFORGE STUDIO</span>
+                <h2>Create a Quiz</h2>
+                <p>Build your own knowledge challenge.</p>
             </div>
-        </secti<section id="create" class="bottom-section">
-    <h2>Create Your Own Quiz</h2>
-    <p>Build a quiz and challenge your friends.</p>
+            <button class="close-btn" type="button" onclick="closeCreateModal()">×</button>
+        </div>
 
-    <button onclick="createQuiz()" class="primary-btn">
-        + Create Quiz
-    </button>
-</section>
+        <form id="quiz-form">
+            <label for="quiz-title">Quiz title</label>
+            <input id="quiz-title" type="text" placeholder="Example: Chemistry Chapter 5" maxlength="80" required>
 
-<section class="features" id="explore">
-    <div id="quiz-list" style="display: contents;"></div>
-</section>on>
-        
+            <div id="questions-container"></div>
+
+            <button type="button" class="secondary-btn add-question-btn" onclick="addQuestion()">
+                + Add Question
+            </button>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" onclick="closeCreateModal()">Cancel</button>
+                <button type="submit" class="primary-btn">Publish Quiz →</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 QuizForge. Forge your knowledge.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
