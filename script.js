@@ -69,28 +69,77 @@ card.appendChild(cardHeader);
 
     const radioName = "correct-" + questionCount;
 
-    for (let i = 0; i < 4; i++) {
-        const option = document.createElement("div");
-        option.className = "answer-option";
+    const answersContainer = document.createElement("div");
+card.appendChild(answersContainer);
 
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = radioName;
-        radio.value = i;
-        radio.required = true;
-        if (i === 0) radio.checked = true;
+function updateAnswers() {
+    const options = answersContainer.querySelectorAll(".answer-option");
 
-        const answer = document.createElement("input");
-        answer.type = "text";
-        answer.className = "answer-input";
-        answer.placeholder = "Answer " + (i + 1);
-        answer.required = true;
-        answer.maxLength = 200;
+    options.forEach((option, index) => {
+        option.querySelector('input[type="radio"]').value = index;
+        option.querySelector(".answer-input").placeholder = "Answer " + (index + 1);
 
-        option.appendChild(radio);
-        option.appendChild(answer);
-        card.appendChild(option);
-    }
+        // Keep at least two answers
+        option.querySelector(".delete-answer-btn").disabled = options.length <= 2;
+    });
+}
+
+function addAnswer() {
+    const option = document.createElement("div");
+    option.className = "answer-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = radioName;
+    radio.required = true;
+
+    const answer = document.createElement("input");
+    answer.type = "text";
+    answer.className = "answer-input";
+    answer.placeholder = "Answer";
+    answer.required = true;
+    answer.maxLength = 200;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.className = "delete-answer-btn";
+    deleteButton.title = "Delete answer";
+
+    deleteButton.addEventListener("click", function() {
+        const wasCorrect = radio.checked;
+
+        option.remove();
+
+        if (wasCorrect) {
+            const firstRadio = answersContainer.querySelector('input[type="radio"]');
+            if (firstRadio) firstRadio.checked = true;
+        }
+
+        updateAnswers();
+    });
+
+    option.appendChild(radio);
+    option.appendChild(answer);
+    option.appendChild(deleteButton);
+
+    answersContainer.appendChild(option);
+    updateAnswers();
+}
+
+// Start with four answers
+for (let i = 0; i < 4; i++) {
+    addAnswer();
+}
+
+// Add Answer button
+const addAnswerButton = document.createElement("button");
+addAnswerButton.type = "button";
+addAnswerButton.textContent = "+ Add Answer";
+addAnswerButton.className = "secondary-btn add-answer-btn";
+addAnswerButton.addEventListener("click", addAnswer);
+
+card.appendChild(addAnswerButton);
 
     const note = document.createElement("p");
     note.textContent = "Select the circle beside the correct answer.";
