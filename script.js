@@ -27,8 +27,33 @@ function addQuestion() {
     card.className = "question-card";
 
     const heading = document.createElement("h3");
-    heading.textContent = "Question " + questionCount;
-    card.appendChild(heading);
+heading.textContent = "Question " + questionCount;
+
+// Create delete button
+const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "Delete Question";
+deleteButton.className = "delete-question-btn";
+
+// Make button delete the question
+deleteButton.addEventListener("click", function() {
+    card.remove();
+
+    // Renumber remaining questions
+    const remainingCards = container.querySelectorAll(".question-card");
+
+    remainingCards.forEach((card, index) => {
+        card.querySelector("h3").textContent = "Question " + (index + 1);
+    });
+});
+
+// Put heading and button together
+const cardHeader = document.createElement("div");
+cardHeader.className = "question-card-header";
+cardHeader.appendChild(heading);
+cardHeader.appendChild(deleteButton);
+
+card.appendChild(cardHeader);
 
     const questionLabel = document.createElement("label");
     questionLabel.textContent = "Your question";
