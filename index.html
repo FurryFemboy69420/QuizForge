@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,18 +9,17 @@
 </head>
 <body>
 
-    <header>
-        <div class="logo">⚡ QuizForge</div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#explore">Explore</a>
-            <a href="#create">Create Quiz</a>
-            <a href="#login">Login</a>
-        </nav>
-    </header>
-
+<header>
+    <div class="logo">⚡ QuizForge</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#create">Create Quiz</a>
+    </nav>
+</header>
 
 <main id="home">
+
     <section class="hero">
         <span class="tag">YOUR KNOWLEDGE. YOUR GAME.</span>
         <h1>Forge Your <span>Knowledge.</span></h1>
@@ -34,43 +34,57 @@
     <section id="create" class="bottom-section">
         <h2>Create Your Own Quiz</h2>
         <p>Build a quiz and challenge your friends.</p>
-
         <button onclick="openCreateModal()" class="primary-btn">
             + Create Quiz
         </button>
     </section>
 
     <section class="features" id="explore">
-        <div id="quiz-list" style="display: contents;"></div>
+        <h2>Explore Quizzes</h2>
+        <div id="quiz-list"></div>
     </section>
+
 </main>
 
-<!-- CREATE QUIZ MODAL -->
+<!-- QUIZ CREATION POPUP -->
 <div id="create-modal" class="modal-overlay" hidden>
     <div class="modal-box">
+
         <div class="modal-header">
             <div>
                 <span class="tag">QUIZFORGE STUDIO</span>
                 <h2>Create a Quiz</h2>
                 <p>Build your own knowledge challenge.</p>
             </div>
-            <button class="close-btn" type="button" onclick="closeCreateModal()">×</button>
+
+            <button class="close-btn" type="button"
+                onclick="closeCreateModal()">×</button>
         </div>
 
         <form id="quiz-form">
+
             <label for="quiz-title">Quiz title</label>
-            <input id="quiz-title" type="text" placeholder="Example: Chemistry Chapter 5" maxlength="80" required>
+            <input id="quiz-title" type="text"
+                placeholder="Example: Chemistry Chapter 5"
+                maxlength="80" required>
 
             <div id="questions-container"></div>
 
-            <button type="button" class="secondary-btn add-question-btn" onclick="addQuestion()">
+            <button type="button"
+                class="secondary-btn add-question-btn"
+                onclick="addQuestion()">
                 + Add Question
             </button>
 
             <div class="modal-actions">
-                <button type="button" class="secondary-btn" onclick="closeCreateModal()">Cancel</button>
-                <button type="submit" class="primary-btn">Publish Quiz →</button>
+                <button type="button" class="secondary-btn"
+                    onclick="closeCreateModal()">Cancel</button>
+
+                <button type="submit" class="primary-btn">
+                    Publish Quiz →
+                </button>
             </div>
+
         </form>
     </div>
 </div>
@@ -80,5 +94,6 @@
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
