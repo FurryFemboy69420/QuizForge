@@ -1,87 +1,155 @@
-console.log("QuizForge is running!");
 
-// Store created quizzes
-let quizzes = [];
+// QUIZFORGE - QUIZ CREATOR
 
-// CREATE A QUIZ
-function createQuiz() {
-    const title = prompt("What is your quiz title?");
+let quizzes = JSON.parse(
+    localStorage.getItem("quizforge-quizzes") || "[]"
+);
 
-    if (!title || title.trim() === "") {
-        alert("Please enter a quiz title!");
-        return;
-    }
+let questionCount = 0;
 
-    const question = prompt("Enter your first question:");
+function openCreateModal() {
+    document.getElementById("create-modal").hidden = false;
+    document.getElementById("quiz-form").reset();
+    document.getElementById("questions-container").innerHTML = "";
+    questionCount = 0;
+    addQuestion();
+}
 
-    if (!question || question.trim() === "") {
-        alert("Please enter a question!");
-        return;
-    }
+function closeCreateModal() {
+    document.getElementById("create-modal").hidden = true;
+}
 
-    const answers = [];
+function addQuestion() {
+    questionCount++;
+
+    const container = document.getElementById("questions-container");
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Question " + questionCount;
+    card.appendChild(heading);
+
+    const questionLabel = document.createElement("label");
+    questionLabel.textContent = "Your question";
+    card.appendChild(questionLabel);
+
+    const questionInput = document.createElement("input");
+    questionInput.type = "text";
+    questionInput.className = "question-input";
+    questionInput.placeholder = "Enter your question...";
+    questionInput.required = true;
+    questionInput.maxLength = 300;
+    card.appendChild(questionInput);
+
+    const radioName = "correct-" + questionCount;
 
     for (let i = 0; i < 4; i++) {
-        const answer = prompt("Enter answer " + (i + 1) + ":");
+        const option = document.createElement("div");
+        option.className = "answer-option";
 
-        if (!answer || answer.trim() === "") {
-            alert("Please enter all four answers!");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = radioName;
+        radio.value = i;
+        radio.required = true;
+        if (i === 0) radio.checked = true;
+
+        const answer = document.createElement("input");
+        answer.type = "text";
+        answer.className = "answer-input";
+        answer.placeholder = "Answer " + (i + 1);
+        answer.required = true;
+        answer.maxLength = 200;
+
+        option.appendChild(radio);
+        option.appendChild(answer);
+        card.appendChild(option);
+    }
+
+    const note = document.createElement("p");
+    note.textContent = "Select the circle beside the correct answer.";
+    card.appendChild(note);
+
+    container.appendChild(card);
+}
+
+document.getElementById("quiz-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("quiz-title").value.trim();
+    const cards = document.querySelectorAll(".question-card");
+    const questions = [];
+
+    for (const card of cards) {
+        const question = card.querySelector(".question-input").value.trim();
+
+        const answers = Array.from(
+            card.querySelectorAll(".answer-input")
+        ).map(input => input.value.trim());
+
+        const selected = card.querySelector(
+            'input[type="radio"]:checked'
+        );
+
+        if (!selected) {
+            alert("Please select a correct answer.");
             return;
         }
 
-        answers.push(answer);
-    }
-
-    const correct = prompt(
-        "Which answer is correct? Enter 1, 2, 3, or 4:"
-    );
-
-    if (!["1", "2", "3", "4"].includes(correct)) {
-        alert("Please choose a number from 1 to 4!");
-        return;
+        questions.push({
+            question: question,
+            answers: answers,
+            correct: Number(selected.value)
+        });
     }
 
     const quiz = {
+        id: Date.now(),
         title: title,
-        questions: [{
-            question: question,
-            answers: answers,
-            correct: Number(correct) - 1
-        }]
+        questions: questions
     };
 
     quizzes.push(quiz);
 
-    alert("Your quiz '" + title + "' was created!");
+    try {
+        localStorage.setItem("quizforge-quizzes", JSON.stringify(quizzes));
+    } catch (error) {
+        quizzes.pop();
+        alert("Could not save your quiz.");
+        return;
+    }
 
+    closeCreateModal();
     displayQuizzes();
+    alert("Your quiz was successfully published!");
 }
 
-// DISPLAY CREATED QUIZZES
+);
+
 function displayQuizzes() {
     const container = document.getElementById("quiz-list");
-
     if (!container) return;
 
     container.innerHTML = "";
 
-    quizzes.forEach((quiz, index) => {
+    quizzes.forEach(quiz => {
         const card = document.createElement("div");
-        card.className = "feature-card";
+        card.className = "quiz-card";
 
-        const heading = document.createElement("h2");
-        heading.textContent = quiz.title;
+        const title = document.createElement("h2");
+        title.textContent = quiz.title;
 
-        const description = document.createElement("p");
-        description.textContent =
-            quiz.questions.length + " question(s)";
+        const details = document.createElement("p");
+        details.textContent = quiz.questions.length + " questions";
 
-        const button = document.createElement("button");
-        button.textContent = "Take Quiz";
-        button.className = "primary-btn";
-        button.style.marginTop = "20px";
-        button.onclick = () => takeQuiz(index);
+        card.appendChild(title);
+        card.appendChild(details);
+        container.appendChild(card);
+    });
+}
 
-        card.appendChild(heading);
-        card.appendChild(description);
-        card.appendChild(button);
+displayQuizzes();
+
+console.log("QuizForge Creator is ready!");
+
