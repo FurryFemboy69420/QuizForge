@@ -441,15 +441,5 @@ function showQuiz(quiz) {
 }
 
       
-
-    const backButton = document.createElement("button");
-    backButton.type = "button";
-    backButton.textContent = "← Back to Quizzes";
-    backButton.className = "secondary-btn";
-    backButton.addEventListener("click", displayQuizzes);
-
-    container.appendChild(form);
-    container.appendChild(backButton);
-}
 console.log("QuizForge Creator is ready!");
 
