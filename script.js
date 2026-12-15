@@ -440,49 +440,7 @@ function showQuiz(quiz) {
 
 }
 
-        form.appendChild(questionBox);
-    });
-
-    const submitButton = document.createElement("button");
-    submitButton.type = "submit";
-    submitButton.textContent = "Submit Quiz";
-    submitButton.className = "primary-btn";
-
-    form.appendChild(submitButton);
-
-    form.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        let score = 0;
-
-        quiz.questions.forEach((question, index) => {
-            const selected = form.querySelector(
-                'input[name="question-' + index + '"]:checked'
-            );
-
-            if (selected && Number(selected.value) === question.correct) {
-    score++;}
-            
-        });
-
-        container.innerHTML = "";
-
-        const result = document.createElement("h2");
-        result.textContent = "Quiz Complete!";
-
-        const scoreText = document.createElement("p");
-        scoreText.textContent =
-            "You scored " + score + " out of " + quiz.questions.length + "!";
-
-        const backButton = document.createElement("button");
-        backButton.textContent = "Back to Quizzes";
-        backButton.className = "primary-btn";
-        backButton.addEventListener("click", displayQuizzes);
-
-        container.appendChild(result);
-        container.appendChild(scoreText);
-        container.appendChild(backButton);
-    });
+      
 
     const backButton = document.createElement("button");
     backButton.type = "button";
