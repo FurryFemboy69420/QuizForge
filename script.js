@@ -43,8 +43,10 @@ deleteButton.addEventListener("click", function() {
     const remainingCards = container.querySelectorAll(".question-card");
 
     remainingCards.forEach((card, index) => {
-        card.querySelector("h3").textContent = "Question " + (index + 1);
-    });
+    card.querySelector("h3").textContent = "Question " + (index + 1);
+});
+
+questionCount = remainingCards.length;
 });
 
 // Put heading and button together
@@ -67,7 +69,7 @@ card.appendChild(cardHeader);
     questionInput.maxLength = 300;
     card.appendChild(questionInput);
 
-    const radioName = "correct-" + questionCount;
+    const radioName = "correct-" + Date.now() + "-" + questionCount;
 
     const answersContainer = document.createElement("div");
 card.appendChild(answersContainer);
@@ -152,7 +154,12 @@ document.getElementById("quiz-form").addEventListener("submit", function(event) 
     event.preventDefault();
 
     const title = document.getElementById("quiz-title").value.trim();
-    const cards = document.querySelectorAll(".question-card");
+    const cards = document.getElementById("questions-container")
+    .querySelectorAll(".question-card");
+        if (cards.length === 0) {
+        alert("Your quiz needs at least one question!");
+        return;
+    }
     const questions = [];
 
     for (const card of cards) {
@@ -203,7 +210,6 @@ document.getElementById("quiz-form").addEventListener("submit", function(event) 
 
 function displayQuizzes() {
     const container = document.getElementById("quiz-list");
-    if (!container) return;
 
     container.innerHTML = "";
 
@@ -217,13 +223,114 @@ function displayQuizzes() {
         const details = document.createElement("p");
         details.textContent = quiz.questions.length + " questions";
 
+        const button = document.createElement("button");
+        button.textContent = "Take Quiz →";
+        button.className = "primary-btn";
+
+        button.addEventListener("click", function() {
+            showQuiz(quiz);
+        });
+
         card.appendChild(title);
         card.appendChild(details);
+        card.appendChild(button);
+
         container.appendChild(card);
     });
 }
-
 displayQuizzes();
+function showQuiz(quiz) {
+    const container = document.getElementById("quiz-list");
 
+    container.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = quiz.title;
+    container.appendChild(title);
+
+    const form = document.createElement("form");
+
+    quiz.questions.forEach((question, index) => {
+        const questionBox = document.createElement("div");
+        questionBox.className = "question-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        const questionText = document.createElement("p");
+        questionText.textContent = question.question;
+
+        questionBox.appendChild(heading);
+        questionBox.appendChild(questionText);
+
+        question.answers.forEach((answer, answerIndex) => {
+            const label = document.createElement("label");
+            label.className = "answer-option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question-" + index;
+            radio.value = answerIndex;
+            radio.required = true;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(answer));
+
+            questionBox.appendChild(label);
+        });
+
+        form.appendChild(questionBox);
+    });
+
+    const submitButton = document.createElement("button");
+    submitButton.type = "submit";
+    submitButton.textContent = "Submit Quiz";
+    submitButton.className = "primary-btn";
+
+    form.appendChild(submitButton);
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let score = 0;
+
+        quiz.questions.forEach((question, index) => {
+            const selected = form.querySelector(
+                'input[name="question-' + index + '"]:checked'
+            );
+
+            if (selected && Number(selected.value) === question.correct) {
+    score++;}
+            
+        });
+
+        container.innerHTML = "";
+
+        const result = document.createElement("h2");
+        result.textContent = "Quiz Complete!";
+
+        const scoreText = document.createElement("p");
+        scoreText.textContent =
+            "You scored " + score + " out of " + quiz.questions.length + "!";
+
+        const backButton = document.createElement("button");
+        backButton.textContent = "Back to Quizzes";
+        backButton.className = "primary-btn";
+        backButton.addEventListener("click", displayQuizzes);
+
+        container.appendChild(result);
+        container.appendChild(scoreText);
+        container.appendChild(backButton);
+    });
+
+    const backButton = document.createElement("button");
+    backButton.type = "button";
+    backButton.textContent = "← Back to Quizzes";
+    backButton.className = "secondary-btn";
+    backButton.addEventListener("click", displayQuizzes);
+
+    container.appendChild(form);
+    container.appendChild(backButton);
+}
 console.log("QuizForge Creator is ready!");
 
