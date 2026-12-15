@@ -6,7 +6,7 @@ let quizzes = JSON.parse(
 );
 
 let questionCount = 0;
-
+let activeQuizTimer = null;
 function openCreateModal() {
     document.getElementById("create-modal").hidden = false;
     document.getElementById("quiz-form").reset();
@@ -186,10 +186,11 @@ document.getElementById("quiz-form").addEventListener("submit", function(event) 
     }
 
     const quiz = {
-        id: Date.now(),
-        title: title,
-        questions: questions
-    };
+    id: Date.now(),
+    title: title,
+    timeLimit: Number(document.getElementById("quiz-time").value),
+    questions: questions
+};
 
     quizzes.push(quiz);
 
@@ -209,6 +210,8 @@ document.getElementById("quiz-form").addEventListener("submit", function(event) 
 );
 
 function displayQuizzes() {
+    clearInterval(activeQuizTimer);
+activeQuizTimer = null;
     const container = document.getElementById("quiz-list");
 
     container.innerHTML = "";
@@ -240,17 +243,65 @@ function displayQuizzes() {
 }
 displayQuizzes();
 function showQuiz(quiz) {
+
+    // Clear any previous timer
+    clearInterval(activeQuizTimer);
+    activeQuizTimer = null;
+
     const container = document.getElementById("quiz-list");
 
     container.innerHTML = "";
+
+    let quizFinished = false;
 
     const title = document.createElement("h2");
     title.textContent = quiz.title;
     container.appendChild(title);
 
+    // CREATE TIMER DISPLAY
+    const timerBox = document.createElement("div");
+    timerBox.className = "quiz-timer";
+
+    const timerLabel = document.createElement("span");
+    timerLabel.textContent = "";
+
+    const timerText = document.createElement("span");
+
+    timerBox.appendChild(timerLabel);
+    timerBox.appendChild(timerText);
+
+    // Only show a countdown if a time limit exists
+    let remainingSeconds = quiz.timeLimit
+        ? quiz.timeLimit * 60
+        : null;
+
+    if (remainingSeconds !== null) {
+        container.appendChild(timerBox);
+    }
+
+    function updateTimer() {
+
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+
+        timerText.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        // Change appearance when time is running low
+        timerBox.classList.remove("warning", "danger");
+
+        if (remainingSeconds <= 30) {
+            timerBox.classList.add("danger");
+        } else if (remainingSeconds <= 60) {
+            timerBox.classList.add("warning");
+        }
+    }
+
     const form = document.createElement("form");
 
     quiz.questions.forEach((question, index) => {
+
         const questionBox = document.createElement("div");
         questionBox.className = "question-card";
 
@@ -264,6 +315,7 @@ function showQuiz(quiz) {
         questionBox.appendChild(questionText);
 
         question.answers.forEach((answer, answerIndex) => {
+
             const label = document.createElement("label");
             label.className = "answer-option";
 
@@ -277,7 +329,116 @@ function showQuiz(quiz) {
             label.appendChild(document.createTextNode(answer));
 
             questionBox.appendChild(label);
+
         });
+
+        form.appendChild(questionBox);
+
+    });
+
+    // FINISH QUIZ FUNCTION
+    function finishQuiz() {
+
+        if (quizFinished) return;
+
+        quizFinished = true;
+
+        clearInterval(activeQuizTimer);
+        activeQuizTimer = null;
+
+        let score = 0;
+
+        quiz.questions.forEach((question, index) => {
+
+            const selected = form.querySelector(
+                'input[name="question-' + index + '"]:checked'
+            );
+
+            if (
+                selected &&
+                Number(selected.value) === question.correct
+            ) {
+                score++;
+            }
+
+        });
+
+        container.innerHTML = "";
+
+        const result = document.createElement("h2");
+        result.textContent = "Quiz Complete!";
+
+        const scoreText = document.createElement("p");
+        scoreText.textContent =
+            "You scored " + score + " out of " +
+            quiz.questions.length + "!";
+
+        const backButton = document.createElement("button");
+        backButton.textContent = "Back to Quizzes";
+        backButton.className = "primary-btn";
+
+        backButton.addEventListener("click", displayQuizzes);
+
+        container.appendChild(result);
+        container.appendChild(scoreText);
+        container.appendChild(backButton);
+
+    }
+
+    // SUBMIT BUTTON
+    const submitButton = document.createElement("button");
+
+    submitButton.type = "submit";
+    submitButton.textContent = "Submit Quiz";
+    submitButton.className = "primary-btn";
+
+    form.appendChild(submitButton);
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        finishQuiz();
+
+    });
+
+    container.appendChild(form);
+
+    // BACK BUTTON
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.textContent = "← Back to Quizzes";
+    backButton.className = "secondary-btn";
+
+    backButton.addEventListener("click", displayQuizzes);
+
+    container.appendChild(backButton);
+
+    // START COUNTDOWN
+    if (remainingSeconds !== null) {
+
+        updateTimer();
+
+        activeQuizTimer = setInterval(function() {
+
+            remainingSeconds--;
+
+            updateTimer();
+
+            if (remainingSeconds <= 0) {
+
+                timerText.textContent = "00:00";
+
+                finishQuiz();
+
+            }
+
+        }, 1000);
+
+    }
+
+}
 
         form.appendChild(questionBox);
     });
