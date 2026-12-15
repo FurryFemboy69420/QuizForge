@@ -67,7 +67,19 @@
             <input id="quiz-title" type="text"
                 placeholder="Example: Chemistry Chapter 5"
                 maxlength="80" required>
+<!-- QUIZ TIME LIMIT -->
+<label for="quiz-time">Quiz Time Limit</label>
 
+<select id="quiz-time" required>
+    <option value="1">1 Minute</option>
+    <option value="5">5 Minutes</option>
+    <option value="10" selected>10 Minutes</option>
+    <option value="15">15 Minutes</option>
+    <option value="20">20 Minutes</option>
+    <option value="30">30 Minutes</option>
+    <option value="60">60 Minutes</option>
+    <option value="0">No Time Limit</option>
+</select>
             <div id="questions-container"></div>
 
             <button type="button"
