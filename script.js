@@ -242,102 +242,7 @@ activeQuizTimer = null;
     });
 }
 displayQuizzes();
-function showQuiz(quiz) {
 
-    // Clear any previous timer
-    clearInterval(activeQuizTimer);
-    activeQuizTimer = null;
-
-    const container = document.getElementById("quiz-list");
-
-    container.innerHTML = "";
-
-    let quizFinished = false;
-
-    const title = document.createElement("h2");
-    title.textContent = quiz.title;
-    container.appendChild(title);
-
-    // CREATE TIMER DISPLAY
-    const timerBox = document.createElement("div");
-    timerBox.className = "quiz-timer";
-
-    const timerLabel = document.createElement("span");
-    timerLabel.textContent = "";
-
-    const timerText = document.createElement("span");
-
-    timerBox.appendChild(timerLabel);
-    timerBox.appendChild(timerText);
-
-    // Only show a countdown if a time limit exists
-    let remainingSeconds = quiz.timeLimit
-        ? quiz.timeLimit * 60
-        : null;
-
-    if (remainingSeconds !== null) {
-        container.appendChild(timerBox);
-    }
-
-    function updateTimer() {
-
-        const minutes = Math.floor(remainingSeconds / 60);
-        const seconds = remainingSeconds % 60;
-
-        timerText.textContent =
-            String(minutes).padStart(2, "0") + ":" +
-            String(seconds).padStart(2, "0");
-
-        // Change appearance when time is running low
-        timerBox.classList.remove("warning", "danger");
-
-        if (remainingSeconds <= 30) {
-            timerBox.classList.add("danger");
-        } else if (remainingSeconds <= 60) {
-            timerBox.classList.add("warning");
-        }
-    }
-
-    const form = document.createElement("form");
-
-    quiz.questions.forEach((question, index) => {
-
-        const questionBox = document.createElement("div");
-        questionBox.className = "question-card";
-
-        const heading = document.createElement("h3");
-        heading.textContent = "Question " + (index + 1);
-
-        const questionText = document.createElement("p");
-        questionText.textContent = question.question;
-
-        questionBox.appendChild(heading);
-        questionBox.appendChild(questionText);
-
-        question.answers.forEach((answer, answerIndex) => {
-
-            const label = document.createElement("label");
-            label.className = "answer-option";
-
-            const radio = document.createElement("input");
-            radio.type = "radio";
-            radio.name = "question-" + index;
-            radio.value = answerIndex;
-            radio.required = true;
-
-            label.appendChild(radio);
-            label.appendChild(document.createTextNode(answer));
-
-            questionBox.appendChild(label);
-
-        });
-
-        form.appendChild(questionBox);
-
-    });
-
-    // FINISH QUIZ FUNCTION
-    
 function showQuiz(quiz) {
     clearInterval(activeQuizTimer);
     activeQuizTimer = null;
@@ -352,15 +257,15 @@ function showQuiz(quiz) {
     container.appendChild(title);
 
     // TIMER
+    let remainingSeconds = quiz.timeLimit
+        ? quiz.timeLimit * 60
+        : null;
+
     const timerBox = document.createElement("div");
     timerBox.className = "quiz-timer";
 
     const timerText = document.createElement("span");
     timerBox.appendChild(timerText);
-
-    let remainingSeconds = quiz.timeLimit
-        ? quiz.timeLimit * 60
-        : null;
 
     if (remainingSeconds !== null) {
         container.appendChild(timerBox);
@@ -383,7 +288,7 @@ function showQuiz(quiz) {
         }
     }
 
-    // QUIZ QUESTIONS
+    // QUESTIONS
     const form = document.createElement("form");
 
     quiz.questions.forEach((question, index) => {
@@ -442,7 +347,6 @@ function showQuiz(quiz) {
             (score / quiz.questions.length) * 100
         );
 
-        // RESULTS POPUP
         const overlay = document.createElement("div");
         overlay.className = "results-overlay";
 
@@ -499,7 +403,6 @@ function showQuiz(quiz) {
     backButton.type = "button";
     backButton.textContent = "← Back to Quizzes";
     backButton.className = "secondary-btn";
-
     backButton.addEventListener("click", displayQuizzes);
 
     container.appendChild(backButton);
@@ -519,6 +422,4 @@ function showQuiz(quiz) {
     }
 }
 
-      
 console.log("QuizForge Creator is ready!");
-
