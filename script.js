@@ -331,17 +331,28 @@ function showQuiz(quiz) {
         clearInterval(activeQuizTimer);
         activeQuizTimer = null;
 
-        let score = 0;
+        
+let score = 0;
+const wrongAnswers = [];
 
-        quiz.questions.forEach((question, index) => {
-            const selected = form.querySelector(
-                'input[name="question-' + index + '"]:checked'
-            );
+quiz.questions.forEach((question, index) => {
+    const selected = form.querySelector(
+        'input[name="question-' + index + '"]:checked'
+    );
 
-            if (selected && Number(selected.value) === question.correct) {
-                score++;
-            }
+    if (selected && Number(selected.value) === question.correct) {
+        score++;
+    } else {
+        wrongAnswers.push({
+            question: question.question,
+            correctAnswer: question.answers[question.correct],
+            yourAnswer: selected
+                ? question.answers[Number(selected.value)]
+                : "No answer selected"
         });
+    }
+});
+
 
         const percentage = Math.round(
             (score / quiz.questions.length) * 100
@@ -377,6 +388,39 @@ function showQuiz(quiz) {
         popup.appendChild(resultTitle);
         popup.appendChild(scoreText);
         popup.appendChild(details);
+           
+if (wrongAnswers.length > 0) {
+    const reviewTitle = document.createElement("h3");
+    reviewTitle.textContent = "Questions to Review";
+    popup.appendChild(reviewTitle);
+
+    wrongAnswers.forEach((item, index) => {
+        const reviewCard = document.createElement("div");
+        reviewCard.className = "wrong-answer-card";
+
+        const question = document.createElement("h4");
+        question.textContent =
+            (index + 1) + ". " + item.question;
+
+        const yourAnswer = document.createElement("p");
+        yourAnswer.textContent = "Your answer: " + item.yourAnswer;
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.textContent =
+            "Correct answer: " + item.correctAnswer;
+
+        reviewCard.appendChild(question);
+        reviewCard.appendChild(yourAnswer);
+        reviewCard.appendChild(correctAnswer);
+
+        popup.appendChild(reviewCard);
+    });
+} else {
+    const perfectMessage = document.createElement("p");
+    perfectMessage.textContent = "Perfect score! You got everything right!";
+    popup.appendChild(perfectMessage);
+}
+
         popup.appendChild(backButton);
 
         overlay.appendChild(popup);
