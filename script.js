@@ -362,6 +362,47 @@ function showQuiz(quiz) {
             }
 
         });
+                const percentage = Math.round(
+            (score / quiz.questions.length) * 100
+        );
+
+        // Create popup background
+        const overlay = document.createElement("div");
+        overlay.className = "results-overlay";
+
+        // Create results popup
+        const popup = document.createElement("div");
+        popup.className = "results-popup";
+
+        const title = document.createElement("h2");
+        title.textContent = "Quiz Complete!";
+
+        const scoreText = document.createElement("h1");
+        scoreText.textContent = percentage + "%";
+
+        const details = document.createElement("p");
+        details.textContent =
+            "You got " + score + " out of " +
+            quiz.questions.length + " correct!";
+
+        const backButton = document.createElement("button");
+        backButton.textContent = "Back to Quizzes";
+        backButton.className = "primary-btn";
+
+        backButton.addEventListener("click", function() {
+            overlay.remove();
+            displayQuizzes();
+        });
+
+        popup.appendChild(title);
+        popup.appendChild(scoreText);
+        popup.appendChild(details);
+        popup.appendChild(backButton);
+
+        overlay.appendChild(popup);
+        document.body.appendChild(overlay);
+
+    }
 
         container.innerHTML = "";
 
