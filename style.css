@@ -603,3 +603,17 @@ footer {
     font-weight: 600;
     transition: 0.2s ease;
 }
+
+.correct-answer-card {
+    background: #142d29;
+    border: 1px solid #28765c;
+    border-left: 4px solid #34d399;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.correct-answer-card h4 {
+    color: #6ee7b7;
+}
