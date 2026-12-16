@@ -535,3 +535,71 @@ footer {
     max-height: 85vh;
     overflow-y: auto;
 }
+
+
+/* ADD QUESTION BUTTON */
+.add-question-btn {
+    background: #6741b5;
+    color: white;
+    border: 1px solid #a78bfa;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.add-question-btn:hover {
+    background: #8155e8;
+}
+
+/* ADD ANSWER BUTTON */
+.add-answer-btn {
+    background: #292052;
+    color: #c4b5fd;
+    border: 1px solid #8155e8;
+    padding: 9px 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.add-answer-btn:hover {
+    background: #49318a;
+}
+
+/* CANCEL BUTTON */
+.modal-actions .secondary-btn {
+    background: #202b46;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 11px 20px;
+    border-radius: 8px;
+}
+
+.modal-actions .secondary-btn:hover {
+    background: #334155;
+}
+
+/* BACK TO QUIZZES BUTTON */
+#quiz-list > .secondary-btn {
+    background: #202b46;
+    color: #c4b5fd;
+    border: 1px solid #6741b5;
+    padding: 11px 20px;
+    border-radius: 8px;
+}
+
+#quiz-list > .secondary-btn:hover {
+    background: #49318a;
+    color: white;
+}
+
+/* ALL FOUR BUTTONS */
+.add-question-btn,
+.add-answer-btn,
+.modal-actions .secondary-btn,
+#quiz-list > .secondary-btn {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
