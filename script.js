@@ -389,37 +389,43 @@ quiz.questions.forEach((question, index) => {
         popup.appendChild(scoreText);
         popup.appendChild(details);
            
-if (wrongAnswers.length > 0) {
-    const reviewTitle = document.createElement("h3");
-    reviewTitle.textContent = "Questions to Review";
-    popup.appendChild(reviewTitle);
+const reviewTitle = document.createElement("h3");
+reviewTitle.textContent = "Question Review";
+popup.appendChild(reviewTitle);
 
-    wrongAnswers.forEach((item, index) => {
-        const reviewCard = document.createElement("div");
-        reviewCard.className = "wrong-answer-card";
+quiz.questions.forEach((question, index) => {
+    const selected = form.querySelector(
+        'input[name="question-' + index + '"]:checked'
+    );
 
-        const question = document.createElement("h4");
-        question.textContent =
-            (index + 1) + ". " + item.question;
+    const correct = selected &&
+        Number(selected.value) === question.correct;
 
-        const yourAnswer = document.createElement("p");
-        yourAnswer.textContent = "Your answer: " + item.yourAnswer;
+    const reviewCard = document.createElement("div");
+    reviewCard.className = correct
+        ? "correct-answer-card"
+        : "wrong-answer-card";
 
-        const correctAnswer = document.createElement("p");
-        correctAnswer.textContent =
-            "Correct answer: " + item.correctAnswer;
+    const questionHeading = document.createElement("h4");
+    questionHeading.textContent = (index + 1) + ". " + question.question;
 
-        reviewCard.appendChild(question);
-        reviewCard.appendChild(yourAnswer);
-        reviewCard.appendChild(correctAnswer);
+    const status = document.createElement("p");
+    status.textContent = correct ? "✓ Correct" : "✗ Incorrect";
 
-        popup.appendChild(reviewCard);
-    });
-} else {
-    const perfectMessage = document.createElement("p");
-    perfectMessage.textContent = "Perfect score! You got everything right!";
-    popup.appendChild(perfectMessage);
-}
+    const yourAnswer = document.createElement("p");
+    yourAnswer.textContent = "Your answer: " +
+        (selected ? question.answers[Number(selected.value)] : "No answer selected");
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent = "Correct answer: " + question.answers[question.correct];
+
+    reviewCard.appendChild(questionHeading);
+    reviewCard.appendChild(status);
+    reviewCard.appendChild(yourAnswer);
+    reviewCard.appendChild(correctAnswer);
+
+    popup.appendChild(reviewCard);
+});
 
         popup.appendChild(backButton);
 
