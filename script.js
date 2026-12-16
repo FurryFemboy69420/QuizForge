@@ -337,45 +337,120 @@ function showQuiz(quiz) {
     });
 
     // FINISH QUIZ FUNCTION
-    function finishQuiz() {
+    
+function showQuiz(quiz) {
+    clearInterval(activeQuizTimer);
+    activeQuizTimer = null;
 
+    const container = document.getElementById("quiz-list");
+    container.innerHTML = "";
+
+    let quizFinished = false;
+
+    const title = document.createElement("h2");
+    title.textContent = quiz.title;
+    container.appendChild(title);
+
+    // TIMER
+    const timerBox = document.createElement("div");
+    timerBox.className = "quiz-timer";
+
+    const timerText = document.createElement("span");
+    timerBox.appendChild(timerText);
+
+    let remainingSeconds = quiz.timeLimit
+        ? quiz.timeLimit * 60
+        : null;
+
+    if (remainingSeconds !== null) {
+        container.appendChild(timerBox);
+    }
+
+    function updateTimer() {
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+
+        timerText.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        timerBox.classList.remove("warning", "danger");
+
+        if (remainingSeconds <= 30) {
+            timerBox.classList.add("danger");
+        } else if (remainingSeconds <= 60) {
+            timerBox.classList.add("warning");
+        }
+    }
+
+    // QUIZ QUESTIONS
+    const form = document.createElement("form");
+
+    quiz.questions.forEach((question, index) => {
+        const questionBox = document.createElement("div");
+        questionBox.className = "question-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        const questionText = document.createElement("p");
+        questionText.textContent = question.question;
+
+        questionBox.appendChild(heading);
+        questionBox.appendChild(questionText);
+
+        question.answers.forEach((answer, answerIndex) => {
+            const label = document.createElement("label");
+            label.className = "answer-option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question-" + index;
+            radio.value = answerIndex;
+            radio.required = true;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(answer));
+
+            questionBox.appendChild(label);
+        });
+
+        form.appendChild(questionBox);
+    });
+
+    // FINISH QUIZ
+    function finishQuiz() {
         if (quizFinished) return;
 
         quizFinished = true;
-
         clearInterval(activeQuizTimer);
         activeQuizTimer = null;
 
         let score = 0;
 
         quiz.questions.forEach((question, index) => {
-
             const selected = form.querySelector(
                 'input[name="question-' + index + '"]:checked'
             );
 
-            if (
-                selected &&
-                Number(selected.value) === question.correct
-            ) {
+            if (selected && Number(selected.value) === question.correct) {
                 score++;
             }
-
         });
-                const percentage = Math.round(
+
+        const percentage = Math.round(
             (score / quiz.questions.length) * 100
         );
 
-        // Create popup background
+        // RESULTS POPUP
         const overlay = document.createElement("div");
         overlay.className = "results-overlay";
 
-        // Create results popup
         const popup = document.createElement("div");
         popup.className = "results-popup";
 
-        const title = document.createElement("h2");
-        title.textContent = "Quiz Complete!";
+        const resultTitle = document.createElement("h2");
+        resultTitle.textContent = "Quiz Complete!";
 
         const scoreText = document.createElement("h1");
         scoreText.textContent = percentage + "%";
@@ -386,6 +461,7 @@ function showQuiz(quiz) {
             quiz.questions.length + " correct!";
 
         const backButton = document.createElement("button");
+        backButton.type = "button";
         backButton.textContent = "Back to Quizzes";
         backButton.className = "primary-btn";
 
@@ -394,41 +470,17 @@ function showQuiz(quiz) {
             displayQuizzes();
         });
 
-        popup.appendChild(title);
+        popup.appendChild(resultTitle);
         popup.appendChild(scoreText);
         popup.appendChild(details);
         popup.appendChild(backButton);
 
         overlay.appendChild(popup);
         document.body.appendChild(overlay);
-
-    }
-
-        container.innerHTML = "";
-
-        const result = document.createElement("h2");
-        result.textContent = "Quiz Complete!";
-
-        const scoreText = document.createElement("p");
-        scoreText.textContent =
-            "You scored " + score + " out of " +
-            quiz.questions.length + "!";
-
-        const backButton = document.createElement("button");
-        backButton.textContent = "Back to Quizzes";
-        backButton.className = "primary-btn";
-
-        backButton.addEventListener("click", displayQuizzes);
-
-        container.appendChild(result);
-        container.appendChild(scoreText);
-        container.appendChild(backButton);
-
     }
 
     // SUBMIT BUTTON
     const submitButton = document.createElement("button");
-
     submitButton.type = "submit";
     submitButton.textContent = "Submit Quiz";
     submitButton.className = "primary-btn";
@@ -436,18 +488,14 @@ function showQuiz(quiz) {
     form.appendChild(submitButton);
 
     form.addEventListener("submit", function(event) {
-
         event.preventDefault();
-
         finishQuiz();
-
     });
 
     container.appendChild(form);
 
     // BACK BUTTON
     const backButton = document.createElement("button");
-
     backButton.type = "button";
     backButton.textContent = "← Back to Quizzes";
     backButton.className = "secondary-btn";
@@ -456,29 +504,19 @@ function showQuiz(quiz) {
 
     container.appendChild(backButton);
 
-    // START COUNTDOWN
+    // START TIMER
     if (remainingSeconds !== null) {
-
         updateTimer();
 
         activeQuizTimer = setInterval(function() {
-
             remainingSeconds--;
-
             updateTimer();
 
             if (remainingSeconds <= 0) {
-
-                timerText.textContent = "00:00";
-
                 finishQuiz();
-
             }
-
         }, 1000);
-
     }
-
 }
 
       
