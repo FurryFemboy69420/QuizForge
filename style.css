@@ -619,12 +619,29 @@ footer {
 }
 
 
-/* CORRECT ANSWER RADIO BUTTONS */
+/* RADIO BUTTONS */
 .answer-option input[type="radio"] {
-    accent-color: #a78bfa;
-    width: 17px;
-    height: 17px;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #8155e8;
+    border-radius: 50%;
+    background: #141d32;
     cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+}
+
+/* UNCHECKED HOVER */
+.answer-option input[type="radio"]:hover {
+    border-color: #c4b5fd;
+    background: #292052;
+}
+
+/* CHECKED */
+.answer-option input[type="radio"]:checked {
+    border: 5px solid #a78bfa;
+    background: #141d32;
 }
 
 /* DELETE ANSWER BUTTON */
