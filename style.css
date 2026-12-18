@@ -718,3 +718,23 @@ footer {
 #explore > h2 {
     margin-bottom: 25px;
 }
+
+
+/* DELETE QUIZ BUTTON */
+.delete-quiz-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #3b151c;
+    color: #ff8585;
+    border: 1px solid #cc5a5a;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.delete-quiz-btn:hover {
+    background: #cc4444;
+    color: white;
+}
