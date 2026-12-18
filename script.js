@@ -231,6 +231,22 @@ activeQuizTimer = null;
         button.textContent = "Take Quiz →";
         button.className = "primary-btn";
 
+        // DELETE QUIZ BUTTON
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Quiz";
+deleteButton.className = "delete-quiz-btn";
+deleteButton.type = "button";
+
+deleteButton.addEventListener("click", function() {
+    if (confirm("Are you sure you want to delete this quiz?")) {
+        quizzes = quizzes.filter(savedQuiz => savedQuiz.id !== quiz.id);
+
+        localStorage.setItem("quizforge-quizzes", JSON.stringify(quizzes));
+
+        displayQuizzes();
+    }
+});
+
         button.addEventListener("click", function() {
             showQuiz(quiz);
         });
@@ -238,6 +254,7 @@ activeQuizTimer = null;
         card.appendChild(title);
         card.appendChild(details);
         card.appendChild(button);
+        card.appendChild(deleteButton);
 
         container.appendChild(card);
     });
