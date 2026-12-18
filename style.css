@@ -721,18 +721,21 @@ footer {
 
 
 /* DELETE QUIZ BUTTON */
-.delete-quiz-btn {
+#quiz-list .quiz-card .delete-quiz-btn {
+    display: inline-block;
+    width: auto;
+    padding: 6px 10px;
+    margin-top: 12px;
     background: transparent;
     color: #ff8585;
-    border: 1px solid #7d3b46;
-    border-radius: 8px;
-    padding: 7px 12px;
+    border: none;
     font-size: 13px;
+    font-weight: normal;
     cursor: pointer;
-    transition: 0.2s ease;
+    border-radius: 6px;
 }
 
-.delete-quiz-btn:hover {
+#quiz-list .quiz-card .delete-quiz-btn:hover {
     background: #3b151c;
-    border-color: #cc5a5a;
+    color: #ff8585;
 }
