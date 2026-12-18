@@ -708,3 +708,13 @@ footer {
     width: 100%;
     box-sizing: border-box;
 }
+
+
+/* FIX EXPLORE QUIZ LAYOUT */
+#explore.features {
+    display: block;
+}
+
+#explore > h2 {
+    margin-bottom: 25px;
+}
