@@ -739,3 +739,14 @@ footer {
     background: #3b151c;
     color: #ff8585;
 }
+
+
+.quiz-button-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
+    box-sizing: border-box;
+    padding-right: 25px;
+}
