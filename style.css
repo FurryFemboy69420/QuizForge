@@ -694,3 +694,17 @@ footer {
 *::-webkit-scrollbar-thumb:hover {
     background: #a78bfa;
 }
+
+
+/* QUIZ GRID */
+#quiz-list.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+#quiz-list.quiz-grid .quiz-card {
+    width: 100%;
+    box-sizing: border-box;
+}
