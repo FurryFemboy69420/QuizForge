@@ -251,10 +251,15 @@ deleteButton.addEventListener("click", function() {
             showQuiz(quiz);
         });
 
-        card.appendChild(title);
-        card.appendChild(details);
-        card.appendChild(button);
-        card.appendChild(deleteButton);
+        const buttonRow = document.createElement("div");
+buttonRow.className = "quiz-button-row";
+
+buttonRow.appendChild(button);
+buttonRow.appendChild(deleteButton);
+
+card.appendChild(title);
+card.appendChild(details);
+card.appendChild(buttonRow);
 
         container.appendChild(card);
     });
