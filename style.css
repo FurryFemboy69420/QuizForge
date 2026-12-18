@@ -521,8 +521,8 @@ footer {
     margin: 12px 0;
     border-radius: 8px;
     text-align: left;
+    color: white;
 }
-
 .wrong-answer-card h4 {
     margin-top: 0;
 }
