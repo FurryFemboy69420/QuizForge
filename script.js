@@ -291,7 +291,17 @@ function showQuiz(quiz) {
     // QUESTIONS
     const form = document.createElement("form");
 
-    quiz.questions.forEach((question, index) => {
+    // RANDOMIZE QUESTION ORDER
+const shuffledQuestions = [...quiz.questions];
+
+for (let i = shuffledQuestions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffledQuestions[i], shuffledQuestions[j]] =
+        [shuffledQuestions[j], shuffledQuestions[i]];
+}
+
+shuffledQuestions.forEach((question, index) => {
         const questionBox = document.createElement("div");
         questionBox.className = "question-card";
 
@@ -335,7 +345,7 @@ function showQuiz(quiz) {
 let score = 0;
 const wrongAnswers = [];
 
-quiz.questions.forEach((question, index) => {
+shuffledQuestions.forEach((question, index) => {
     const selected = form.querySelector(
         'input[name="question-' + index + '"]:checked'
     );
@@ -393,7 +403,7 @@ const reviewTitle = document.createElement("h3");
 reviewTitle.textContent = "Question Review";
 popup.appendChild(reviewTitle);
 
-quiz.questions.forEach((question, index) => {
+shuffledQuestions.forEach((question, index) => {
     const selected = form.querySelector(
         'input[name="question-' + index + '"]:checked'
     );
