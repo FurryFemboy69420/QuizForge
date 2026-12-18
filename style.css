@@ -617,3 +617,63 @@ footer {
 .correct-answer-card h4 {
     color: #6ee7b7;
 }
+
+
+/* CORRECT ANSWER RADIO BUTTONS */
+.answer-option input[type="radio"] {
+    accent-color: #a78bfa;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* DELETE ANSWER BUTTON */
+.delete-answer-btn {
+    background: #3b151c;
+    color: #ff8585;
+    border: 1px solid #cc5a5a;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-answer-btn:hover {
+    background: #cc4444;
+    color: white;
+    transform: scale(1.08);
+}
+
+.delete-answer-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SCROLLBAR */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #8155e8 #0b1020;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #0b1020;
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #6741b5;
+    border-radius: 10px;
+    border: 2px solid #0b1020;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #a78bfa;
+}
