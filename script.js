@@ -215,6 +215,7 @@ activeQuizTimer = null;
     const container = document.getElementById("quiz-list");
 
     container.innerHTML = "";
+    container.classList.add("quiz-grid");
 
     quizzes.forEach(quiz => {
         const card = document.createElement("div");
@@ -248,6 +249,7 @@ function showQuiz(quiz) {
     activeQuizTimer = null;
 
     const container = document.getElementById("quiz-list");
+    container.classList.remove("quiz-grid");
     container.innerHTML = "";
 
     let quizFinished = false;
