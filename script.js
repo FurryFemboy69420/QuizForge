@@ -233,7 +233,7 @@ activeQuizTimer = null;
 
         // DELETE QUIZ BUTTON
 const deleteButton = document.createElement("button");
-deleteButton.textContent = "Delete Quiz";
+deleteButton.textContent = "Delete";
 deleteButton.className = "delete-quiz-btn";
 deleteButton.type = "button";
 
